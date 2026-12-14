@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpace | Cats & Dogs</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf9f6;
+            color: #28243b;
+        }
+
+        nav {
+            height: 82px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid #eeeae5;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: #6955bd;
+        }
+
+        .logo span {
+            color: #f0a56d;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            color: #777185;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav-button {
+            background: #6955bd;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .hero {
+            padding: 85px 8% 70px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #f0ebff;
+            color: #6955bd;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(42px, 5vw, 67px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #8069d1;
+        }
+
+        .hero-description {
+            color: #777185;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 490px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button,
+        .secondary-button {
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .primary-button {
+            background: #6955bd;
+            color: white;
+            box-shadow: 0 8px 20px #6955bd30;
+        }
+
+        .secondary-button {
+            border: 1px solid #ddd7ee;
+            color: #6955bd;
+            background: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px #40335c20;
+        }
+
+        .floating-label {
+            position: absolute;
+            bottom: 22px;
+            left: -22px;
+            background: white;
+            padding: 17px 22px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px #00000012;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 37px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #898395;
+            font-size: 14px;
+        }
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .animal-card {
+            background: white;
+            border: 1px solid #eeeaf3;
+            border-radius: 23px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px #30234d08;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px #30234d15;
+        }
+
+        .animal-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+        }
+
+        .animal-info {
+            padding: 25px;
+        }
+
+        .animal-info h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .animal-info p {
+            color: #898395;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .upload-section {
+            padding: 70px 8%;
+            background: #f0edfa;
+        }
+
+        .upload-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 12px 35px #45376c0c;
+        }
+
+        .upload-container h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .upload-container > p {
+            color: #898395;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .drop-area {
+            border: 2px dashed #c9bdec;
+            border-radius: 18px;
+            background: #faf9ff;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .drop-area:hover {
+            background: #f1edff;
+            border-color: #8069d1;
+        }
+
+        .upload-icon {
+            font-size: 42px;
+            margin-bottom: 14px;
+        }
+
+        .drop-area h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .drop-area p {
+            color: #9992a7;
+            font-size: 12px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 250px;
+            margin: 20px auto 0;
+            border-radius: 12px;
+        }
+
+        #filename {
+            color: #6955bd;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .upload-submit {
+            margin-top: 22px;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #6955bd;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-submit:hover {
+            background: #54419f;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f1edff;
+            border-radius: 14px;
+            color: #54419f;
+        }
+
+        .error {
+            margin-top: 20px;
+            background: #fff0ef;
+            color: #b43c36;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .footer {
+            padding: 35px 8%;
+            background: #29243b;
+            color: #e8e2f3;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #c5b7ef;
+        }
+
+        @media(max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 55px;
+            }
+
+            .hero-image img {
+                height: 300px;
+            }
+
+            .animal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a:not(.nav-button) {
+                display: none;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .upload-container {
+                padding: 22px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .floating-label {
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Paw<span>Space.</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#animals">Explore</a>
+            <a href="#upload">Upload Image</a>
+            <a href="#upload" class="nav-button">Get Started →</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+
+        <div>
+            <div class="eyebrow">🐾 WELCOME TO PAWSPACE</div>
+
+            <h1>
+                A little love for
+                <span>every paw.</span>
+            </h1>
+
+            <p class="hero-description">
+                Welcome to the world of Cats vs Dogs!
+                Explore adorable animals, upload your favourite
+                pet pictures and enjoy our simple interactive
+                classification experience.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#upload" class="primary-button">
+                    Upload an Image →
+                </a>
+
+                <a href="#animals" class="secondary-button">
+                    Explore Animals
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1000"
+                alt="Beautiful dogs and cats together">
+
+            <div class="floating-label">
+                ❤️ Made for pet lovers
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section" id="animals">
+
+        <div class="section-heading">
+            <h2>Meet our furry friends</h2>
+            <p>Two different personalities, one world full of love.</p>
+        </div>
+
+        <div class="animal-grid">
+
+            <div class="animal-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=900"
+                    alt="Cute cat">
+
+                <div class="animal-info">
+                    <h3>🐱 The Cats</h3>
+                    <p>
+                        Curious, independent and adorable.
+                        Cats bring their own special charm
+                        to every home.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="animal-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=900"
+                    alt="Golden retriever dog">
+
+                <div class="animal-info">
+                    <h3>🐶 The Dogs</h3>
+                    <p>
+                        Loyal, playful and full of energy.
+                        Dogs make every day a little
+                        more special.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="upload-section" id="upload">
+
+        <div class="upload-container">
+
+            <h2>Let's explore your picture 📸</h2>
+
+            <p>
+                Upload a picture of your favourite furry friend
+                and select its category below.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <label class="drop-area" for="image">
+
+                    <div class="upload-icon">☁️</div>
+
+                    <h3>Drop your image here</h3>
+
+                    <p>or click to browse your device</p>
+
+                    <p style="margin-top:10px;">
+                        PNG, JPG, JPEG or WEBP
+                    </p>
+
+                    <img id="preview">
+
+                    <div id="filename"></div>
+
+                </label>
+
+                <input
+                    type="file"
+                    name="image"
+                    id="image"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    required>
+
+                <div style="margin-top:25px;">
+
+                    <p style="font-weight:700;font-size:14px;margin-bottom:14px;">
+                        Select animal category
+                    </p>
+
+                    <div class="animal-grid">
+
+                        <label style="border:1px solid #e9e3f5;padding:18px;border-radius:14px;cursor:pointer;text-align:center;">
+                            <input type="radio" name="animal" value="Cat" required>
+                            <div style="font-size:30px;">🐱</div>
+                            <strong>Cat</strong>
+                        </label>
+
+                        <label style="border:1px solid #e9e3f5;padding:18px;border-radius:14px;cursor:pointer;text-align:center;">
+                            <input type="radio" name="animal" value="Dog">
+                            <div style="font-size:30px;">🐶</div>
+                            <strong>Dog</strong>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="upload-submit">
+                    Submit Image →
+                </button>
+
+            </form>
+
+            {% if result %}
+            <div class="result">
+                <h3>✓ Submission Successful</h3>
+                <p>You selected: <strong>{{ result.animal }}</strong></p>
+                <p>Image: {{ result.filename }}</p>
+                <p>Thank you for using PawSpace!</p>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div><strong>PawSpace.</strong> Made with ❤️ for pet lovers.</div>
+        <div>Application Version: <span>{{ version }}</span></div>
+        <div>© 2026 PawSpace</div>
+    </footer>
+
+    <script>
+        const input = document.getElementById("image");
+        const preview = document.getElementById("preview");
+        const filename = document.getElementById("filename");
+        const dropArea = document.querySelector(".drop-area");
+
+        function showImage(file) {
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select an image.");
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Image must be smaller than 5 MB.");
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+            filename.textContent = file.name;
+        }
+
+        input.addEventListener("change", function() {
+            showImage(this.files[0]);
+        });
+
+        dropArea.addEventListener("dragover", function(e) {
+            e.preventDefault();
+            dropArea.style.background = "#eeeaff";
+        });
+
+        dropArea.addEventListener("dragleave", function() {
+            dropArea.style.background = "#faf9ff";
+        });
+
+        dropArea.addEventListener("drop", function(e) {
+            e.preventDefault();
+            dropArea.style.background = "#faf9ff";
+
+            const file = e.dataTransfer.files[0];
+
+            if (file) {
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                input.files = transfer.files;
+                showImage(file);
+            }
+        });
+    </script>
+
+</body>
+</html>
+```
